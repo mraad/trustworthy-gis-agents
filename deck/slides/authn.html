@@ -3,10 +3,10 @@
 <h2 class="title">Authentication: who are you?</h2>
 <div class="row">
 <div class="text">
-<p class="lead">The agent signs in as the user. Never as a shared super account.</p>
+<p class="lead">The agent acts for the signed-in user. Never as a shared super account.</p>
 <p class="p">Use the identity system the customer already has.</p>
-<p class="p">The sign-in gives a token. The token says who the user is.</p>
-<p class="p">Every later step carries that token.</p>
+<p class="p">Each hop gets its own token for the next service: same user, same or less scope.</p>
+<p class="p">A service refuses a token issued for another service.</p>
 </div>
 <div class="fig">
 <div class="hrow" style="align-items:center;gap:24px">
@@ -24,6 +24,6 @@
 </div>
 </div>
 </div>
-<p class="caption">One identity, from sign-in to data</p>
-<aside>Authentication answers one question: who are you? The rule is simple. The agent acts as the signed-in user, never as a shared administrator account. Use what the customer already runs: OAuth 2.0 for ArcGIS Online and Enterprise, Windows Authentication with Active Directory on premises, or Amazon Cognito for apps on AWS. Sign-in produces a token, and every next step carries it.</aside>
+<p class="caption">One user, a new token at each hop</p>
+<aside>Authentication answers one question: who are you? The agent acts for the signed-in user, never as a shared administrator account. Use what the customer already runs: OAuth 2.0 for ArcGIS Online and Enterprise, Windows Authentication with Active Directory on premises, or Amazon Cognito for apps on AWS. One detail matters. The user's token is not passed along unchanged. Each hop, for example an MCP server, validates a token issued for itself, then gets a new token for the next service on behalf of the same user, with the same or a smaller scope. A service refuses a token issued for another service. Our Lean model proves both parts: delegated_within_user and audience_bound.</aside>
 </section>

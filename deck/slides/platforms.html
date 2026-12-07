@@ -6,6 +6,7 @@
 <p class="lead">A platform starts, scales and stops the agent images.</p>
 <p class="p">Choose the platform the customer already runs.</p>
 <p class="p">Self-managed gives control. Managed gives speed.</p>
+<p class="p">Each platform has its own CPU architecture and runtime contract. Build for each.</p>
 </div>
 <div class="fig">
 <div class="hrow center">
@@ -19,6 +20,6 @@
 </div>
 </div>
 </div>
-<p class="caption">Same image, the customer’s choice of platform</p>
-<aside>Who starts and stops all these containers? A platform. Kubernetes is the open-source standard and runs anywhere. OpenShift is Red Hat’s enterprise version, common in large IT shops. AWS and Azure offer managed runtimes for agents: Bedrock AgentCore and Microsoft Foundry Agent Service. The agent image is the same in each case. Match the customer’s existing platform.</aside>
+<p class="caption">Same agent code, an image built for each platform</p>
+<aside>Who starts and stops all these containers? A platform. Kubernetes is the open-source standard and runs anywhere. OpenShift is Red Hat's enterprise version, common in large IT shops. AWS and Azure offer managed runtimes for agents: Bedrock AgentCore and Microsoft Foundry Agent Service. The agent code, skills and policy are the same everywhere. The image is not always the same: platforms differ in CPU architecture, x86 or ARM, and each has its own contract for how a container starts, listens and reports health. Build a multi-architecture image, meet each runtime contract, and test on each platform you promise. Match the customer's existing platform.</aside>
 </section>

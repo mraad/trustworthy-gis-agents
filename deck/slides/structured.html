@@ -5,8 +5,8 @@
 <div class="text">
 <p class="lead">Ask for structured output, not free text.</p>
 <p class="p">The model must fill a fixed schema: field names, types and allowed values.</p>
-<p class="p">The schema is the interface. SQL, a REST query or another engine is one implementation of it.</p>
-<p class="p">Software can check it, run it on any backend and score it.</p>
+<p class="p">For a question about data, ask for a typed query plan, not the answer.</p>
+<p class="p">The plan is the interface. An adapter turns it into SQL or a REST query, after a capability check.</p>
 </div>
 <div class="fig">
 <div class="box bad">
@@ -15,16 +15,17 @@
 <p class="s">Which valves? How sure? Software cannot use this.</p>
 </div>
 <div class="box ok">
-<p class="tag">STRUCTURED</p>
-<p class="code">{<br>&#160;&#160;"valve_id": "V-1042",<br>&#160;&#160;"needs_inspection": true,<br>&#160;&#160;"reason": "last inspection over 5 years ago"<br>}</p>
-<p class="s">One record per valve. Easy to check and to map.</p>
+<p class="tag">STRUCTURED QUERY PLAN</p>
+<p class="code">{<br>&#160;&#160;"layer": "Valve",<br>&#160;&#160;"where": "last_inspected &lt; DATE '2020-01-01'"<br>}</p>
+<p class="s">Typed fields. Software checks it, runs it and scores it.</p>
 </div>
 <div class="box tint">
-<p class="tag">ONE SCHEMA, MANY IMPLEMENTATIONS</p>
+<p class="tag">ONE PLAN, ONE ADAPTER PER BACKEND</p>
 <p class="code">DuckDB SQL · PostGIS SQL · ArcGIS REST query</p>
+<p class="s">Each adapter is tested. A layer that cannot run the plan is refused.</p>
 </div>
 </div>
 </div>
 <p class="caption">Structure turns answers into data</p>
-<aside>Now we look at the output side of governance. First, ask the model for structured output. Instead of a paragraph, the model fills a fixed schema with names, types and allowed values. The schema is the interface, and the backend is an implementation detail. The same structured answer can become DuckDB SQL, PostGIS SQL or an ArcGIS REST query, and a new backend needs no new model. Software can validate it, run it, store it and show it on a map. Most important, we can compare it with the right answer and measure accuracy. Note what is not in the record: a confidence number. A model's own confidence is not calibrated. Measure accuracy on a test set instead.</aside>
+<aside>Now we look at the output side of governance. First, ask the model for structured output. Instead of a paragraph, the model fills a fixed schema with names, types and allowed values. For a question about data, ask for a typed query plan, not for the answer itself: here, valves last inspected before 2020. The plan is the interface. An adapter per backend turns it into DuckDB SQL, PostGIS SQL or an ArcGIS REST query. Adapters are code, so test them, and check capabilities first: not every layer supports every query, and a plan the layer cannot run must be refused, not approximated. Then software can validate the plan, run it and compare it with the right answer. Note what is not in the plan: a confidence number. A model's own confidence is not calibrated. Measure accuracy on a test set instead.</aside>
 </section>

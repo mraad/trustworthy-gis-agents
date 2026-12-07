@@ -3,21 +3,21 @@
 <h2 class="title">Sample, then prove</h2>
 <div class="row">
 <div class="text">
-<p class="lead">A test set measures a sample. A proof covers every case.</p>
+<p class="lead">A test set measures a sample. A proof covers every database.</p>
 <p class="p">The agent writes a structured query. The expert approves a reference query.</p>
-<p class="p">A checker compares the two. Lean, a proof assistant, proves the checker correct for every possible database.</p>
-<p class="p">A person still approves the reference. The proof does not show that the model is accurate.</p>
+<p class="p">A checker compares the two. Lean, a proof assistant, proves each verdict for every database in its model of the query.</p>
+<p class="p">It covers full results of filters and spatial relations. It does not cover a page or LIMIT. Translation to SQL is tested, not proved.</p>
 </div>
 <div class="fig">
 <div class="grid2">
-<div class="box ok roomy arrive" style="--i:1"><p class="tag">EQUIV</p><p class="h">Same result on every database</p><p class="s">No false positives. No false negatives.</p></div>
+<div class="box ok roomy arrive" style="--i:1"><p class="tag">EQUIV</p><p class="h">Same full result</p><p class="s">No false positives. No false negatives.</p></div>
 <div class="box hl roomy arrive" style="--i:2"><p class="tag">SUBSET</p><p class="h">Inside the reference</p><p class="s">No false positives. It can miss features.</p></div>
 <div class="box hl roomy arrive" style="--i:3"><p class="tag">SUPERSET</p><p class="h">Contains the reference</p><p class="s">No false negatives. It can add features.</p></div>
-<div class="box roomy arrive" style="--i:4"><p class="tag">UNKNOWN</p><p class="h">Nothing proved</p><p class="s">Not an error. Use the test set.</p></div>
+<div class="box roomy arrive" style="--i:4"><p class="tag">UNKNOWN</p><p class="h">Not verified</p><p class="s">Not an error. A person reviews it.</p></div>
 </div>
-<p class="note">Example: the reference says within 5 km, the agent says within 3 km. The verdict is subset.</p>
+<p class="note">Example: reference within 5 km of a field, agent within 3 km, same layers and filters. Verdict: subset. A person still approves the reference.</p>
 </div>
 </div>
 <p class="caption">Test what you can sample. Prove what you can state.</p>
-<aside>The confusion matrix measures the cases an expert checked. It says nothing about the cases nobody tested. When the agent's output is a structured query, we can go further. A checker compares the agent's query with the expert's reference query and gives one of four verdicts. Lean, a proof assistant, proves that each verdict is true on every possible database, not only on the test data. The verdicts map onto the confusion matrix. Equiv: no false positives and no false negatives, anywhere. Subset: no false positives; the agent can miss features. Superset: no false negatives; the agent can add features. Unknown: nothing is proved, which is not an error; fall back on the test set. Be honest about the limits. The proof covers the checker. The step that turns SQL into checker input is tested, not proved. And a person still approves the reference: the proof shows the agent matches it, not that the request was understood.</aside>
+<aside>The confusion matrix measures the cases an expert checked. It says nothing about the cases nobody tested. When the agent's output is a structured query, we can go further. A checker compares the agent's query with the expert's reference query and gives one of four verdicts. Lean, a proof assistant, proves each verdict for every database in its model of the query: equiv means no false positives and no false negatives, subset means no false positives, superset means no false negatives. In the open-source feln project these are the theorems verdict_equiv, verdict_subset and verdict_superset, restated as zero error counts in Guarantees.lean. Be exact about the scope. The guarantee is about full results of filters and spatial relations. It does not survive paging: with ORDER BY and LIMIT 1, a proved subset can return a feature the reference does not, and Lean proves that counterexample too. The step that turns the query into SQL is tested on random databases, not proved. Unknown means not verified: when a proof is an acceptance criterion, a person reviews each unknown pair. And a person still approves the reference: the proof shows the agent matches it, not that the request was understood.</aside>
 </section>
