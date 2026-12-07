@@ -1,0 +1,31 @@
+<section id="entities" class="alt" data-transition="fade">
+<p class="eyebrow">GEOONTOLOGY</p>
+<h2 class="title">Entities and relations</h2>
+<div class="row">
+<div class="text">
+<p class="lead">Entities are your business objects. Relations connect them.</p>
+<p class="p">The agent follows relations to answer questions with many steps.</p>
+<div class="box tint"><p class="s">Example question</p><p class="h">“Which valves are on segments that were last inspected before 2020?”</p></div>
+<p class="p">Path: valve, then segment, then inspection.</p>
+</div>
+<div class="fig">
+<div class="graph">
+<x-connector class="wire" x1="260" y1="120" x2="330" y2="250" head="end"></x-connector>
+<x-connector class="wire" x1="652" y1="120" x2="582" y2="250" head="end"></x-connector>
+<x-connector class="wire" x1="330" y1="350" x2="260" y2="480" head="end"></x-connector>
+<x-connector class="wire" x1="582" y1="350" x2="652" y2="480" head="end"></x-connector>
+<div class="box" style="left:0;top:30px;width:260px;height:90px"><p class="h">Valve</p></div>
+<div class="box" style="left:652px;top:30px;width:260px;height:90px"><p class="h">Inspection</p></div>
+<div class="box dark center" style="left:306px;top:250px;width:300px;height:100px"><p class="h">Pipeline Segment</p></div>
+<div class="box" style="left:0;top:480px;width:260px;height:90px"><p class="h">Class Location</p></div>
+<div class="box" style="left:652px;top:480px;width:260px;height:90px"><p class="h">Operator</p></div>
+<p class="rel" style="left:40px;top:180px">is on</p>
+<p class="rel" style="left:672px;top:180px">covers</p>
+<p class="rel" style="left:40px;top:390px">lies in</p>
+<p class="rel" style="left:672px;top:390px">operated by</p>
+</div>
+</div>
+</div>
+<p class="caption">Relations turn a hard question into a short walk</p>
+<aside>Here is a small part of a pipeline ontology. A valve is on a pipeline segment. An inspection covers a segment. A segment lies in a class location and is operated by an operator. Lies in is a spatial relation. ArcGIS computes it from geometry. To answer the example question, the agent walks from valve to segment to inspection. Without these relations, it must guess how tables join.</aside>
+</section>

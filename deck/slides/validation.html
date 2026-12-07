@@ -1,0 +1,30 @@
+<section id="validation" class="alt" data-transition="fade">
+<p class="eyebrow">GOVERNANCE · OUTPUT</p>
+<h2 class="title">A person defines the right answers</h2>
+<div class="row">
+<div class="text">
+<p class="lead">A subject matter expert labels a sample of cases.</p>
+<p class="p">The expert does not see the agent’s answers. The labels are the expected values: the ground truth.</p>
+<p class="p">Freeze the test set. Never use it to tune the prompt, the skill or the model.</p>
+<p class="p">Run the test set again after every change to data, prompt, skill or model.</p>
+</div>
+<div class="fig">
+<div class="hrow" style="gap:16px">
+<div class="box hl grow"><div class="hrow"><x-icon name="Users" class="ico"></x-icon><p class="h">Expert</p></div><p class="s">labels 100 valves, blind</p></div>
+<p class="h" style="font-size:44px;color:var(--ink)">+</p>
+<div class="box grow"><p class="h">Agent</p><p class="s">predicts the same 100</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="box grow"><p class="h">Test set</p><p class="s">predicted and expected</p></div>
+</div>
+<table class="tbl">
+<tr><th style="width:25%">Valve</th><th style="width:25%">Predicted</th><th style="width:25%">Expected</th><th style="width:25%">Result</th></tr>
+<tr><td>V-1042</td><td>Inspect</td><td>Inspect</td><td>Match</td></tr>
+<tr><td>V-1043</td><td>Inspect</td><td>OK</td><td>False alarm</td></tr>
+<tr><td>V-1044</td><td>OK</td><td>Inspect</td><td>Missed</td></tr>
+<tr><td>V-1045</td><td>OK</td><td>OK</td><td>Match</td></tr>
+</table>
+</div>
+</div>
+<p class="caption">Humans define “right”. The agent is measured against it.</p>
+<aside>Who decides if an answer is right? A person. A subject matter expert labels a sample of cases and records the expected value for each one. The expert labels without seeing the agent’s answers: an expert who checks the agent’s answer tends to agree with it. Then the agent predicts the same cases, and each row has a predicted and an expected value. Freeze this test set. If you tune the prompt or the model on it, the score stops meaning anything. Run it again after every change. This is how you show that a change made things better, not worse.</aside>
+</section>

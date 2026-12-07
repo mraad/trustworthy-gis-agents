@@ -1,0 +1,27 @@
+<section id="gigo" data-transition="fade">
+<p class="eyebrow">GOVERNANCE · INPUT</p>
+<h2 class="title">Garbage in, garbage out</h2>
+<div class="row">
+<div class="text">
+<p class="lead">The agent reads your schema like a new employee.</p>
+<p class="p">It does not know your codes or your short names.</p>
+<p class="p">Unclear names give wrong answers. Clear names give right answers.</p>
+<p class="p">The fix is in the data, not in the model.</p>
+</div>
+<div class="fig">
+<div class="box tint"><p class="s">Question</p><p class="h">“How many steel pipes are active?”</p></div>
+<div class="box bad">
+<p class="tag">WHAT THE AGENT SEES TODAY</p>
+<p class="code">PL_SEG_V2 · MAT_CD = 1 · STAT = A</p>
+<div class="hrow"><x-icon name="Warning" class="ico-bad"></x-icon><p class="h">Guess: is 1 steel? Is A active?</p></div>
+</div>
+<div class="box ok">
+<p class="tag">WHAT IT SHOULD SEE</p>
+<p class="code">Pipeline Segment · Material = Steel · Status = Active</p>
+<div class="hrow"><x-icon name="CheckCircle" class="ico-ok"></x-icon><p class="h">Right layer, right filter, right count</p></div>
+</div>
+</div>
+</div>
+<p class="caption">An agent repeats your data problems at machine speed</p>
+<aside>An agent knows nothing about your organization on day one. It reads table names, field names and codes. If a layer is PL_SEG_V2 and steel is code 1, the agent must guess. Guesses give wrong answers that look right. Good aliases and domains remove the guess. This is the cheapest accuracy gain you can sell.</aside>
+</section>

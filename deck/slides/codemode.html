@@ -1,0 +1,29 @@
+<section id="codemode" data-transition="fade">
+<p class="eyebrow">SKILLS AND TOOLS</p>
+<h2 class="title">An agent with one tool: code mode</h2>
+<div class="row">
+<div class="text">
+<p class="lead">Give the agent ONE tool: run code.</p>
+<p class="p">The agent writes a short script against a typed API. The sandbox runs it.</p>
+<p class="p">One script replaces many tool calls. Each tool call is a round trip to the model.</p>
+<p class="p">Result: fewer tokens, fewer steps, the same guardrails.</p>
+</div>
+<div class="fig">
+<div class="box bad">
+<p class="tag">MANY TOOLS</p>
+<div class="hrow" style="gap:12px">
+<p class="code">list_layers</p><p class="code">·</p><p class="code">get_schema</p><p class="code">·</p><p class="code">query</p><p class="code">·</p><p class="code">count</p><p class="code">·</p><p class="code">…</p>
+</div>
+<p class="h">5 to 50 round trips, one per call</p>
+</div>
+<div class="box ok">
+<p class="tag">ONE TOOL: run_code</p>
+<p class="code">segs = layer("Pipeline Segment")<br>&#160;&#160;.query("Material = 'Steel'")<br>return sum(s.length for s in segs)</p>
+<p class="h">1 round trip. Runs in the sandbox.</p>
+</div>
+<p class="note">The typed API exposes only what the user may see and do.</p>
+</div>
+</div>
+<p class="caption">Less chatter, lower cost, same security</p>
+<aside>Classic agents call one tool, wait for the result, think, and call the next. Each step is a round trip to the model, and each step costs tokens. Code mode gives the agent a single tool that runs code. The agent writes a small script against a typed API and the sandbox runs it in one step. Security stays the same: the API and the sandbox decide what the code can reach.</aside>
+</section>

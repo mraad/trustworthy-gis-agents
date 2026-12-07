@@ -1,0 +1,23 @@
+<section id="arcgis" data-transition="fade">
+<p class="eyebrow">SCALABILITY</p>
+<h2 class="title">ArcGIS best practices still apply</h2>
+<div class="row">
+<div class="text">
+<p class="lead">Agents are a new kind of user. The same rules apply.</p>
+<p class="p">One user can start many agents. Each agent can send many requests.</p>
+<p class="p">Plan capacity for agents the way you plan it for apps.</p>
+</div>
+<div class="fig">
+<div class="grid2">
+<div class="box arrive roomy" style="--i:1"><p class="h">Publish services</p><p class="s">Agents use web services, not copied files</p></div>
+<div class="box arrive roomy" style="--i:2"><p class="h">Use views</p><p class="s">Show only the fields and rows a role needs</p></div>
+<div class="box arrive roomy" style="--i:3"><p class="h">Index the filter fields</p><p class="s">Agents filter often. Indexes keep queries fast.</p></div>
+<div class="box arrive roomy" style="--i:4"><p class="h">Set query limits</p><p class="s">Page large results. Cap the record count.</p></div>
+<div class="box arrive roomy" style="--i:5"><p class="h">Cache what you can</p><p class="s">Tiles and repeated queries cost less</p></div>
+<div class="box arrive roomy" style="--i:6"><p class="h">Monitor usage</p><p class="s">Watch load per service, user and agent</p></div>
+</div>
+</div>
+</div>
+<p class="caption">A well-run ArcGIS is an agent-ready ArcGIS</p>
+<aside>Scale starts with ArcGIS itself. Agents call the same services as apps do, but faster and more often. So the usual practices matter more: publish services, use views to limit fields and rows, index the fields agents filter on, page large results and cap record counts, cache, and monitor usage. Customers with a well-run ArcGIS deployment are already most of the way there.</aside>
+</section>

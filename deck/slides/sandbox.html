@@ -1,0 +1,34 @@
+<section id="sandbox" class="alt" data-transition="fade">
+<p class="eyebrow">HARNESS AND SANDBOX</p>
+<h2 class="title">The sandbox sets the guardrails</h2>
+<div class="row">
+<div class="text">
+<p class="lead">A sandbox is a locked room for the agent.</p>
+<p class="p">It controls which networks, files and secrets the agent can reach.</p>
+<p class="p">A policy says what is allowed. A supervisor watches and blocks the rest.</p>
+<p class="p">The same agent can run in each provider’s sandbox.</p>
+</div>
+<div class="fig">
+<div class="hrow" style="align-items:stretch;gap:24px">
+<div class="frame sandbox" style="width:440px">
+<p class="flbl">SANDBOX</p>
+<div class="frame harness" style="padding:16px">
+<p class="flbl">HARNESS</p>
+<div class="box dark center"><p class="h">Agent</p></div>
+</div>
+<div class="box"><div class="hrow"><x-icon name="Globe" class="ico"></x-icon><p class="h">Network policy</p></div></div>
+<div class="box"><div class="hrow"><x-icon name="Lock" class="ico"></x-icon><p class="h">Files and secrets</p></div></div>
+<div class="box"><div class="hrow"><x-icon name="Verified" class="ico"></x-icon><p class="h">Supervisor</p></div></div>
+</div>
+<div class="stack grow">
+<p class="lbl">PROVIDERS</p>
+<div class="box hl arrive" style="--i:1"><p class="h">OpenShell</p><p class="s">NVIDIA, open source, runs on premises</p></div>
+<div class="box hl arrive" style="--i:2"><p class="h">AgentCore</p><p class="s">AWS: Amazon Bedrock AgentCore</p></div>
+<div class="box hl arrive" style="--i:3"><p class="h">Agent Service</p><p class="s">Azure: Microsoft Foundry Agent Service</p></div>
+</div>
+</div>
+</div>
+</div>
+<p class="caption">The policy decides, not the model</p>
+<aside>The harness runs inside a sandbox. The sandbox is the guardrail. It limits network access, file access and secrets. A policy lists what the agent may do, and a supervisor enforces it. If the model makes a mistake or reads a malicious instruction, the sandbox still blocks it. NVIDIA OpenShell runs on your own hardware. AWS and Azure offer managed sandboxes: Bedrock AgentCore and Microsoft Foundry Agent Service.</aside>
+</section>

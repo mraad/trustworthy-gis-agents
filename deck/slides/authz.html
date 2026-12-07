@@ -1,0 +1,33 @@
+<section id="authz" data-transition="fade">
+<p class="eyebrow">SECURITY IS TOP OF MIND</p>
+<h2 class="title">Authorization: what may you do?</h2>
+<div class="row">
+<div class="text">
+<p class="lead">The user’s role travels with every request, all the way to the data.</p>
+<p class="p">The agent can never see or change more than the user can.</p>
+<p class="p">ArcGIS checks the role at the service, the last step.</p>
+<p class="p">No extra permission model to build or to audit.</p>
+</div>
+<div class="fig">
+<div class="hrow" style="gap:12px">
+<div class="box sm"><p class="h">User</p><p class="s">role: Viewer</p></div>
+<x-shape kind="arrow-right" class="arr sm"></x-shape>
+<div class="box sm"><p class="h">Harness</p><p class="s">role: Viewer</p></div>
+<x-shape kind="arrow-right" class="arr sm"></x-shape>
+<div class="box sm"><p class="h">MCP tool</p><p class="s">role: Viewer</p></div>
+<x-shape kind="arrow-right" class="arr sm"></x-shape>
+<div class="box dark sm"><p class="h">ArcGIS</p><p class="s">checks role</p></div>
+</div>
+<div class="box ok arrive" style="--i:2">
+<div class="hrow"><x-icon name="CheckCircle" class="ico-ok"></x-icon><p class="h">Read valve locations: allowed</p></div>
+<p class="s">Viewer can read the Valve layer.</p>
+</div>
+<div class="box bad arrive" style="--i:3">
+<div class="hrow"><x-icon name="Warning" class="ico-bad"></x-icon><p class="h">Edit pipeline segment: denied</p></div>
+<p class="s">Viewer cannot edit. The agent gets the same answer the user would get.</p>
+</div>
+</div>
+</div>
+<p class="caption">The agent inherits the user’s limits</p>
+<aside>Authorization answers: what may you do? The user’s role goes with every request: from the user, through the harness, through the MCP tool, to the ArcGIS service. ArcGIS enforces it at the end, as it does today for people. So a Viewer’s agent can read but cannot edit. You do not build a second permission system for AI. This is a strong message for customers in regulated industries.</aside>
+</section>

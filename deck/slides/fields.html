@@ -1,0 +1,29 @@
+<section id="fields" data-transition="fade">
+<p class="eyebrow">GOVERNANCE · INPUT</p>
+<h2 class="title">Field aliases, domains and subtypes</h2>
+<div class="row">
+<div class="text">
+<p class="p"><b>Alias:</b> a clear name for each field.</p>
+<p class="p"><b>Description:</b> what the field means and its units.</p>
+<p class="p"><b>Domain:</b> the list of allowed values, with a label for each code.</p>
+<p class="p"><b>Subtype:</b> a group of features with its own rules and defaults.</p>
+<p class="lead">The agent turns words into correct filters only when these exist.</p>
+</div>
+<div class="fig">
+<table class="tbl">
+<tr><th style="width:24%">Field</th><th style="width:30%">Alias</th><th style="width:46%">Rule</th></tr>
+<tr><td>MAT_CD</td><td>Material</td><td>Domain: 1 Steel, 2 Plastic, 3 Cast iron</td></tr>
+<tr><td>OD_IN</td><td>Outside diameter (in)</td><td>Range: 2 to 48</td></tr>
+<tr><td>STAT</td><td>Status</td><td>Domain: A Active, R Retired</td></tr>
+<tr><td>PIPE_TYPE</td><td>Pipe type</td><td>Subtype: Transmission, Distribution</td></tr>
+</table>
+<div class="hrow">
+<div class="box tint grow"><p class="s">User says</p><p class="h">“active steel pipe”</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="box ok grow"><p class="s">Agent writes</p><p class="code">MAT_CD = 1 AND STAT = 'A'</p></div>
+</div>
+</div>
+</div>
+<p class="caption">Domains turn words into exact codes</p>
+<aside>Fields need the same care as layers. An alias names the field. A description gives its meaning and units. A domain lists the allowed codes and their labels, so the agent can map the word steel to code 1. A subtype groups features with different rules, for example transmission and distribution pipe. With these, the agent writes a correct query. Without them, it guesses.</aside>
+</section>

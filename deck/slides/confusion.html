@@ -1,0 +1,30 @@
+<section id="confusion" class="alt" data-transition="fade">
+<p class="eyebrow">GOVERNANCE · OUTPUT</p>
+<h2 class="title">The confusion matrix</h2>
+<div class="row">
+<div class="text" style="gap:20px">
+<p class="p"><b>Accuracy:</b> how often is the agent right overall?</p>
+<p class="eq">(TP + TN) ÷ all = (40 + 45) ÷ 100 = <b>85%</b></p>
+<p class="p"><b>Precision:</b> when the agent says “inspect”, how often is it right?</p>
+<p class="eq">TP ÷ (TP + FP) = 40 ÷ 50 = <b>80%</b></p>
+<p class="p"><b>Recall:</b> of the valves that need inspection, how many does the agent find?</p>
+<p class="eq">TP ÷ (TP + FN) = 40 ÷ 45 = <b>89%</b></p>
+</div>
+<div class="fig">
+<div style="display:grid;grid-template-columns:200px 1fr 1fr;gap:16px;align-items:stretch">
+<p class="lbl"></p>
+<p class="lbl" style="text-align:center">EXPECTED: INSPECT</p>
+<p class="lbl" style="text-align:center">EXPECTED: OK</p>
+<div class="hrow"><p class="lbl">PREDICTED: INSPECT</p></div>
+<div class="box ok arrive roomy" style="--i:1"><p class="tag">TRUE POSITIVE</p><p class="big">40</p><p class="s">Correct “inspect”</p></div>
+<div class="box bad arrive roomy" style="--i:2"><p class="tag">FALSE POSITIVE</p><p class="big">10</p><p class="s">False alarm</p></div>
+<div class="hrow"><p class="lbl">PREDICTED: OK</p></div>
+<div class="box bad arrive roomy" style="--i:3"><p class="tag">FALSE NEGATIVE</p><p class="big">5</p><p class="s">Missed: needed inspection</p></div>
+<div class="box ok arrive roomy" style="--i:4"><p class="tag">TRUE NEGATIVE</p><p class="big">45</p><p class="s">Correct “OK”</p></div>
+</div>
+<p class="note">100 valves checked by an expert. Blue cells are correct. Orange cells are errors.</p>
+</div>
+</div>
+<p class="caption">A number the customer can sign off on</p>
+<aside>The confusion matrix compares predicted with expected. Rows are what the agent predicted. Columns are what the expert expected. True positive: the agent said inspect, and that was right: 40. False positive: it said inspect, but the valve was fine: 10. False negative: it said OK, but the valve needed inspection: 5. True negative: it said OK, and that was right: 45. Accuracy is all correct over all items: 85 out of 100. Precision is correct inspect calls over all inspect calls: 40 out of 50, 80 percent. Recall is the share of real problems found: 40 out of 45, about 89 percent. For safety work, recall matters most: a false negative is a valve that needed inspection and was missed. That is the expensive error.</aside>
+</section>

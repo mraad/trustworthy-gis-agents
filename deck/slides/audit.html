@@ -1,0 +1,26 @@
+<section id="audit" data-transition="fade">
+<p class="eyebrow">SECURITY IS TOP OF MIND</p>
+<h2 class="title">Auditable: view every trace</h2>
+<div class="row">
+<div class="text">
+<p class="lead">Every step leaves a trace.</p>
+<p class="p">A trace records the user, the prompt, each model call, each tool call and the data returned.</p>
+<p class="p">Admins and auditors can replay how any answer was made.</p>
+<p class="p">Traces also show cost and speed for each step.</p>
+</div>
+<div class="fig">
+<table class="tbl">
+<tr><th style="width:18%">Time</th><th style="width:26%">Step</th><th style="width:56%">Detail</th></tr>
+<tr><td>09:14:02</td><td>Prompt</td><td>analyst-07: “Which valves need inspection?”</td></tr>
+<tr><td>09:14:03</td><td>Model call</td><td>Plan: find valves, join inspections</td></tr>
+<tr><td>09:14:04</td><td>Tool call</td><td>query_features(Valve, role: Viewer)</td></tr>
+<tr><td>09:14:05</td><td>Data returned</td><td>412 valves, 37 overdue</td></tr>
+<tr><td>09:14:06</td><td>Rule check</td><td>Every valve on a segment: pass</td></tr>
+<tr><td>09:14:07</td><td>Answer</td><td>37 valves, with sources</td></tr>
+</table>
+<p class="note">Example trace. Values are illustrative.</p>
+</div>
+</div>
+<p class="caption">If you cannot see it, you cannot trust it</p>
+<aside>The third part of security is audit. Every step the agent takes is recorded in a trace: who asked, what they asked, what the model planned, which tools it called with which role, what data came back and which rules it checked. An auditor can replay any answer. Traces also show cost and latency per step, which helps operations. The trace shown is illustrative.</aside>
+</section>

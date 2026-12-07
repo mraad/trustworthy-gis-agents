@@ -1,0 +1,40 @@
+<section id="noclient" data-transition="fade">
+<p class="eyebrow">SCALABILITY</p>
+<h2 class="title">No more client and server</h2>
+<div class="row">
+<div class="text">
+<p class="p"><b>Before:</b> one desktop client talks to one server.</p>
+<p class="p"><b>Now:</b> many small agent containers start on demand, do one task and stop.</p>
+<p class="p">Each container comes from an image: the same code and policy, everywhere.</p>
+<p class="lead">You pay for work done, not for servers waiting.</p>
+</div>
+<div class="fig">
+<div class="box">
+<p class="tag">BEFORE</p>
+<div class="hrow center" style="gap:24px">
+<div class="box center" style="width:240px"><p class="h">Client</p></div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="box center" style="width:240px"><p class="h">Server</p></div>
+</div>
+</div>
+<div class="box hl">
+<p class="tag">NOW</p>
+<div class="hrow" style="gap:24px">
+<div class="grid3" style="width:420px;gap:12px">
+<div class="box dark arrive center" style="--i:1;padding:12px"><p class="s">agent</p></div>
+<div class="box dark arrive center" style="--i:2;padding:12px"><p class="s">agent</p></div>
+<div class="box dark arrive center" style="--i:3;padding:12px"><p class="s">agent</p></div>
+<div class="box dark arrive center" style="--i:4;padding:12px"><p class="s">agent</p></div>
+<div class="box dark arrive center" style="--i:5;padding:12px"><p class="s">agent</p></div>
+<div class="box dark arrive center" style="--i:6;padding:12px"><p class="s">agent</p></div>
+</div>
+<x-shape kind="arrow-right" class="arr"></x-shape>
+<div class="box grow"><p class="h">ArcGIS services and data</p></div>
+</div>
+<p class="note">start · run · stop, on demand</p>
+</div>
+</div>
+</div>
+<p class="caption">Scale out by starting more containers, not bigger servers</p>
+<aside>The old picture is client and server: a desktop talks to a server that runs all day. Agents change this. Each task can run in its own small container. The container starts, does the work, writes a trace and stops. Every container comes from the same image, so the same code and policy run everywhere. To scale, start more containers.</aside>
+</section>

@@ -1,0 +1,30 @@
+<section id="rules" class="alt" data-transition="fade">
+<p class="eyebrow">GEOONTOLOGY</p>
+<h2 class="title">Rules and actions</h2>
+<div class="row">
+<div class="text">
+<p class="lead">A rule states what must be true. An action is a safe, named operation.</p>
+<p class="p">The agent checks rules before it answers.</p>
+<p class="p">The agent changes data only through actions. It does not edit tables freely.</p>
+<p class="p">Each action has an owner, inputs and, when needed, a human approval.</p>
+</div>
+<div class="fig">
+<div class="grid2" style="align-items:start">
+<div class="stack">
+<p class="lbl">RULES</p>
+<div class="box arrive" style="--i:1"><x-icon name="Book" class="ico"></x-icon><p class="h">Every valve is on a pipeline segment</p></div>
+<div class="box arrive" style="--i:2"><x-icon name="Book" class="ico"></x-icon><p class="h">An inspection has a date and an inspector</p></div>
+<div class="box arrive" style="--i:3"><x-icon name="Book" class="ico"></x-icon><p class="h">A retired segment has no active valves</p></div>
+</div>
+<div class="stack">
+<p class="lbl">ACTIONS</p>
+<div class="box hl arrive" style="--i:4"><x-icon name="Play" class="ico"></x-icon><p class="h">Schedule inspection</p><p class="s">Inputs: segment, date</p></div>
+<div class="box hl arrive" style="--i:5"><x-icon name="Play" class="ico"></x-icon><p class="h">Flag segment for review</p><p class="s">Inputs: segment, reason</p></div>
+<div class="box hl arrive" style="--i:6"><x-icon name="Lock" class="ico"></x-icon><p class="h">Close valve</p><p class="s">Needs human approval</p></div>
+</div>
+</div>
+</div>
+</div>
+<p class="caption">Rules keep answers honest. Actions keep changes safe.</p>
+<aside>Rules are statements that must always be true. The agent checks them, and it can report a rule that the data breaks. In ArcGIS, attribute rules can enforce many of them. Actions are the only way the agent changes anything. Each action has a name, inputs and an owner. Risky actions, such as closing a valve, need a person to approve them. The examples are illustrative.</aside>
+</section>

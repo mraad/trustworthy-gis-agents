@@ -1,0 +1,30 @@
+<section id="structured" class="alt" data-transition="fade">
+<p class="eyebrow">GOVERNANCE · OUTPUT</p>
+<h2 class="title">Ask for structured output</h2>
+<div class="row">
+<div class="text">
+<p class="lead">Ask for structured output, not free text.</p>
+<p class="p">The model must fill a fixed schema: field names, types and allowed values.</p>
+<p class="p">The schema is the interface. SQL, a REST query or another engine is one implementation of it.</p>
+<p class="p">Software can check it, run it on any backend and score it.</p>
+</div>
+<div class="fig">
+<div class="box bad">
+<p class="tag">FREE TEXT</p>
+<p class="h light" style="font-style:italic">“I think about a dozen valves may need a look, mostly in the north.”</p>
+<p class="s">Which valves? How sure? Software cannot use this.</p>
+</div>
+<div class="box ok">
+<p class="tag">STRUCTURED</p>
+<p class="code">{<br>&#160;&#160;"valve_id": "V-1042",<br>&#160;&#160;"needs_inspection": true,<br>&#160;&#160;"reason": "last inspection over 5 years ago"<br>}</p>
+<p class="s">One record per valve. Easy to check and to map.</p>
+</div>
+<div class="box tint">
+<p class="tag">ONE SCHEMA, MANY IMPLEMENTATIONS</p>
+<p class="code">DuckDB SQL · PostGIS SQL · ArcGIS REST query</p>
+</div>
+</div>
+</div>
+<p class="caption">Structure turns answers into data</p>
+<aside>Now we look at the output side of governance. First, ask the model for structured output. Instead of a paragraph, the model fills a fixed schema with names, types and allowed values. The schema is the interface, and the backend is an implementation detail. The same structured answer can become DuckDB SQL, PostGIS SQL or an ArcGIS REST query, and a new backend needs no new model. Software can validate it, run it, store it and show it on a map. Most important, we can compare it with the right answer and measure accuracy. Note what is not in the record: a confidence number. A model's own confidence is not calibrated. Measure accuracy on a test set instead.</aside>
+</section>
