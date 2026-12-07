@@ -1,8 +1,10 @@
 # Trustworthy GIS agents
 
-Source of the distributor briefing deck "Trustworthy GIS Agents"
-(published as a claude.ai Slides artifact), with a Lean model that proves the
+Source of the distributor briefing deck "Trustworthy GIS Agents", with a Lean model that proves the
 deck's security claims, and the checks that run before each publish.
+
+**View the presentation:** https://claude.ai/artifact/R8t5bx4eTvsirSzMJwq1Z8
+(40 slides; speaker notes in each slide's `<aside>`).
 
 ## Layout
 
