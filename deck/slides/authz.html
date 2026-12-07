@@ -3,20 +3,20 @@
 <h2 class="title">Authorization: what may you do?</h2>
 <div class="row">
 <div class="text">
-<p class="lead">The user’s role travels with every request, all the way to the data.</p>
-<p class="p">The agent can never see or change more than the user can.</p>
-<p class="p">ArcGIS checks the role at the service, the last step.</p>
-<p class="p">No extra permission model to build or to audit.</p>
+<p class="lead">Every service checks the user’s permission at its own boundary.</p>
+<p class="p">With checked, delegated tokens on every path, the agent cannot do more than the user.</p>
+<p class="p">ArcGIS checks ArcGIS data. A tool outside ArcGIS must check its own actions.</p>
+<p class="p">A tool that uses its own service account breaks this rule. Do not allow it.</p>
 </div>
 <div class="fig">
 <div class="hrow" style="gap:12px">
 <div class="box sm"><p class="h">User</p><p class="s">role: Viewer</p></div>
 <x-shape kind="arrow-right" class="arr sm"></x-shape>
-<div class="box sm"><p class="h">Harness</p><p class="s">role: Viewer</p></div>
+<div class="box sm"><p class="h">Harness</p><p class="s">token for MCP</p></div>
 <x-shape kind="arrow-right" class="arr sm"></x-shape>
-<div class="box sm"><p class="h">MCP tool</p><p class="s">role: Viewer</p></div>
+<div class="box sm"><p class="h">MCP tool</p><p class="s">checks, gets token for ArcGIS</p></div>
 <x-shape kind="arrow-right" class="arr sm"></x-shape>
-<div class="box dark sm"><p class="h">ArcGIS</p><p class="s">checks role</p></div>
+<div class="box dark sm"><p class="h">ArcGIS</p><p class="s">checks the user</p></div>
 </div>
 <div class="box ok arrive" style="--i:2">
 <div class="hrow"><x-icon name="CheckCircle" class="ico-ok"></x-icon><p class="h">Read valve locations: allowed</p></div>
@@ -28,6 +28,6 @@
 </div>
 </div>
 </div>
-<p class="caption">The agent inherits the user’s limits</p>
-<aside>Authorization answers: what may you do? The user’s role goes with every request: from the user, through the harness, through the MCP tool, to the ArcGIS service. ArcGIS enforces it at the end, as it does today for people. So a Viewer’s agent can read but cannot edit. You do not build a second permission system for AI. This is a strong message for customers in regulated industries.</aside>
+<p class="caption">Delegated tokens keep the agent inside the user’s limits</p>
+<aside>Authorization answers: what may you do? Each hop checks at its own boundary. The harness gets a token for the MCP server. The MCP server checks that token, then gets a token for ArcGIS on behalf of the same user. ArcGIS checks the user's own permission on the layer, as it does today for people. So a Viewer's agent can read but cannot edit. The guarantee has conditions: tokens come from a trusted issuer, each exchange keeps the same user and the same or a smaller scope, and every path to a service goes through a check. Under these conditions, our Lean model proves that whatever the last service accepts after a route of checked hops, the user may do there: checked_within_user. Two warnings. First, ArcGIS only protects ArcGIS data: a tool that sends email or writes files must check permission itself. Second, a tool that calls ArcGIS with its own, more privileged service account breaks the guarantee, because ArcGIS then checks the account, not the user. The model shows that failure too: app_identity_escalates.</aside>
 </section>

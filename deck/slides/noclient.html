@@ -5,7 +5,7 @@
 <div class="text">
 <p class="p"><b>Before:</b> one desktop client talks to one server.</p>
 <p class="p"><b>Now:</b> many small agent containers start on demand, do one task and stop.</p>
-<p class="p">Each container comes from an image: the same code and policy, everywhere.</p>
+<p class="p">Each container comes from an image: the same code and policy, built for each platform.</p>
 <p class="lead">You pay for work done, not for servers waiting.</p>
 </div>
 <div class="fig">
@@ -36,5 +36,5 @@
 </div>
 </div>
 <p class="caption">Scale out by starting more containers, not bigger servers</p>
-<aside>The old picture is client and server: a desktop talks to a server that runs all day. Agents change this. Each task can run in its own small container. The container starts, does the work, writes a trace and stops. Every container comes from the same image, so the same code and policy run everywhere. To scale, start more containers.</aside>
+<aside>The old picture is client and server: a desktop talks to a server that runs all day. Agents change this. Each task can run in its own small container. The container starts, does the work, writes a trace and stops. Every container runs the same code and policy, from an image built for the platform it runs on. To scale, start more containers.</aside>
 </section>
