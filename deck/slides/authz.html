@@ -4,7 +4,7 @@
 <div class="row">
 <div class="text">
 <p class="lead">Every service checks the user’s permission at its own boundary.</p>
-<p class="p">With delegated tokens, the agent can never do more than the user can.</p>
+<p class="p">With checked, delegated tokens on every path, the agent cannot do more than the user.</p>
 <p class="p">ArcGIS checks ArcGIS data. A tool outside ArcGIS must check its own actions.</p>
 <p class="p">A tool that uses its own service account breaks this rule. Do not allow it.</p>
 </div>
@@ -29,5 +29,5 @@
 </div>
 </div>
 <p class="caption">Delegated tokens keep the agent inside the user’s limits</p>
-<aside>Authorization answers: what may you do? Each hop checks at its own boundary. The harness gets a token for the MCP server. The MCP server checks that token, then gets a token for ArcGIS on behalf of the same user. ArcGIS checks the user's own permission on the layer, as it does today for people. So a Viewer's agent can read but cannot edit. Two warnings. First, ArcGIS only protects ArcGIS data: a tool that sends email or writes files must check permission itself. Second, a tool that calls ArcGIS with its own service account breaks the rule, because ArcGIS then checks the account, not the user. Our Lean model proves the safe case, delegated_within_user, and the failure, app_identity_escalates.</aside>
+<aside>Authorization answers: what may you do? Each hop checks at its own boundary. The harness gets a token for the MCP server. The MCP server checks that token, then gets a token for ArcGIS on behalf of the same user. ArcGIS checks the user's own permission on the layer, as it does today for people. So a Viewer's agent can read but cannot edit. The guarantee has conditions: tokens come from a trusted issuer, each exchange keeps the same user and the same or a smaller scope, and every path to a service goes through a check. Under these conditions, our Lean model proves that whatever the last service accepts, the user may do there: delegated_within_user. Two warnings. First, ArcGIS only protects ArcGIS data: a tool that sends email or writes files must check permission itself. Second, a tool that calls ArcGIS with its own, more privileged service account breaks the guarantee, because ArcGIS then checks the account, not the user. The model shows that failure too: app_identity_escalates.</aside>
 </section>

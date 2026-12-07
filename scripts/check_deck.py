@@ -1,6 +1,7 @@
 """Validate deck/: structure, wording rules, and every Lean theorem the speaker notes cite.
 
 Run: python3 scripts/check_deck.py [--feln PATH]   (stdlib only; exit 1 on any failure)
+A feln checkout is required: the notes cite its theorems, and they are checked in their modules.
 """
 
 from __future__ import annotations
@@ -16,17 +17,17 @@ DECK = ROOT / "deck"
 # Words the deck must not use: unsupported claims, and private catalog names (public deck).
 BANNED = [r"exponential", r"\bcisco", r"\bpaci\b", r'"confidence"']
 THEOREM = re.compile(r"\b([a-z]+(?:_[a-z0-9]+){1,})\b")  # snake_case names in notes
-FELN_CITED = {"verdict_equiv", "verdict_subset", "verdict_superset"}
+# feln theorems the notes cite, and the module that must declare each one
+FELN_CITED = {n: "Feln/Verdict.lean" for n in ("verdict_equiv", "verdict_subset", "verdict_superset")}
+FELN_MODULES = ["Feln/Verdict.lean", "Feln/Guarantees.lean"]  # named in the prove notes
 
 
-def lean_names(*dirs: Path) -> set[str]:
-    names = set()
-    for d in dirs:
-        for f in d.rglob("*.lean"):
-            if ".lake" in f.parts:
-                continue
-            names |= set(re.findall(r"^theorem\s+(?:\S+\.)?(\w+)", f.read_text(), re.M))
-    return names
+def declared(f: Path) -> set[str]:
+    return set(re.findall(r"^theorem\s+(?:\S+\.)?(\w+)", f.read_text(), re.M))
+
+
+def lean_names(d: Path) -> set[str]:
+    return set().union(*(declared(f) for f in d.rglob("*.lean") if ".lake" not in f.parts))
 
 
 def main() -> int:
@@ -40,11 +41,16 @@ def main() -> int:
         errors.append(f"order vs files: {sorted(set(deck['order']) ^ set(files))}")
     known = lean_names(ROOT / "lean")
     feln_lean = args.feln / "lean"
-    if feln_lean.exists():
-        known |= lean_names(feln_lean)
+    if not feln_lean.is_dir():
+        errors.append(f"feln checkout missing at {args.feln}: its cited theorems cannot be checked")
     else:
-        print(f"note: {feln_lean} missing; feln theorem names not checked", file=sys.stderr)
-        known |= FELN_CITED
+        for mod in FELN_MODULES:
+            if not (feln_lean / mod).is_file():
+                errors.append(f"feln module {mod} missing (wrong feln revision?)")
+        for name, mod in FELN_CITED.items():
+            if (feln_lean / mod).is_file() and name not in declared(feln_lean / mod):
+                errors.append(f"feln {mod} does not declare {name}")
+        known |= lean_names(feln_lean)
     for sid, path in sorted(files.items()):
         html = path.read_text()
         if len(re.findall(r"<section\b", html)) != 1 or not html.lstrip().startswith(f'<section id="{sid}"'):

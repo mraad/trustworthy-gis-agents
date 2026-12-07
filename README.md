@@ -11,12 +11,12 @@ deck's security claims, and the checks that run before each publish.
 | `deck/deck.json` | Slide order, sections, fonts. |
 | `deck/deck.css` | Shared styles. |
 | `deck/slides/<id>.html` | One `<section>` per slide. `<aside>` holds the speaker notes. |
-| `lean/Agents/Authz.lean` | Delegated tokens keep the agent inside the user's limits (`delegated_within_user`, `audience_bound`). A tool's own service account breaks this (`app_identity_escalates`). |
-| `lean/Agents/Sandbox.lean` | A sandbox limits reach, not actions (`sandbox_runs_risky`). An approval gate in the tool blocks unapproved risky actions, whatever the model proposes (`gate_sound`, `gate_model_independent`). |
-| `lean/Agents/Audit.lean` | A trace without data and model versions cannot replay an answer (`no_replay_without_state`). |
-| `scripts/check_deck.py` | Structure, banned words, font sizes, and every theorem the notes cite. |
+| `lean/Agents/Authz.lean` | Each hop refuses a token issued for another service (`hop_refuses`); a token that crossed checked hops keeps the user and only loses scope (`hop_spec`); the last service accepts only what the user may do (`delegated_within_user`). A tool's own service account breaks this (`app_identity_escalates`). Assumes a trusted issuer and that every path goes through a check. |
+| `lean/Agents/Sandbox.lean` | A sandbox limits reach, not actions (`sandbox_runs_risky`). Approval is bound to the whole action (requester, operation, target, arguments) and used once: a risky action runs at most as often as a person approved exactly that action (`risky_runs_le_tickets`, `no_ticket_no_run`). Assumes trusted risk flags and that every path, scripts included, goes through the gate. |
+| `lean/Agents/Audit.lean` | The prompt alone cannot replay a state-dependent answer (`no_replay_without_state`). |
+| `scripts/check_deck.py` | Structure, banned words, font sizes, and every theorem the notes cite. Fails without a feln checkout that declares the cited feln theorems in their modules. |
 | `scripts/render.js` | Renders each slide to `.render/` and fails on content below y = 920. |
-| `smoke/platforms.sh` | Platforms slide: an arm64-only image cannot serve an amd64 platform; a multi-architecture image runs on both. Needs Docker with buildx. |
+| `smoke/platforms.sh` | Docker manifest-selection check for the platforms slide: a pull for amd64 of an arm64-only image yields arm64; a multi-architecture image gives each platform its own build. It does not test any platform's runtime contract. Needs Docker with buildx. |
 
 The "Sample, then prove" slide cites the query-verdict theorems of the
 open-source [feln](https://github.com/mraad/feln) project
@@ -30,7 +30,8 @@ open-source [feln](https://github.com/mraad/feln) project
    cd lean && lake build && cd ..
    ```
 
-2. Check the deck. Point `--feln` at a feln checkout to check its theorem names too.
+2. Check the deck. It needs a feln checkout (default `../feln`) at a revision that has
+   `lean/Feln/Guarantees.lean`. Build its Lean model too (`cd ../feln/lean && lake build`).
 
    ```bash
    python3 scripts/check_deck.py --feln ../feln

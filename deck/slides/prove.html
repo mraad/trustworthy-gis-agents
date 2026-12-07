@@ -3,10 +3,10 @@
 <h2 class="title">Sample, then prove</h2>
 <div class="row">
 <div class="text">
-<p class="lead">A test set measures a sample. A proof covers every database.</p>
+<p class="lead">A test set measures a sample. A proof covers every database in a model.</p>
 <p class="p">The agent writes a structured query. The expert approves a reference query.</p>
-<p class="p">A checker compares the two. Lean, a proof assistant, proves each verdict for every database in its model of the query.</p>
-<p class="p">It covers full results of filters and spatial relations. It does not cover a page or LIMIT. Translation to SQL is tested, not proved.</p>
+<p class="p">A checker compares the two. Lean, a proof assistant, proves each verdict for every database in the checker’s model of a query.</p>
+<p class="p">It covers full results, not a page. The step from SQL text to the model is tested on DuckDB, not proved.</p>
 </div>
 <div class="fig">
 <div class="grid2">
@@ -19,5 +19,5 @@
 </div>
 </div>
 <p class="caption">Test what you can sample. Prove what you can state.</p>
-<aside>The confusion matrix measures the cases an expert checked. It says nothing about the cases nobody tested. When the agent's output is a structured query, we can go further. A checker compares the agent's query with the expert's reference query and gives one of four verdicts. Lean, a proof assistant, proves each verdict for every database in its model of the query: equiv means no false positives and no false negatives, subset means no false positives, superset means no false negatives. In the open-source feln project these are the theorems verdict_equiv, verdict_subset and verdict_superset, restated as zero error counts in Guarantees.lean. Be exact about the scope. The guarantee is about full results of filters and spatial relations. It does not survive paging: with ORDER BY and LIMIT 1, a proved subset can return a feature the reference does not, and Lean proves that counterexample too. The step that turns the query into SQL is tested on random databases, not proved. Unknown means not verified: when a proof is an acceptance criterion, a person reviews each unknown pair. And a person still approves the reference: the proof shows the agent matches it, not that the request was understood.</aside>
+<aside>The confusion matrix measures the cases an expert checked. It says nothing about the cases nobody tested. When the agent's output is a structured query, we can go further. A checker compares the agent's query with the expert's reference query and gives one of four verdicts. Lean, a proof assistant, proves each verdict for every database in the checker's model of a query: which primary features a query returns. Equiv means the same full result, subset means no false positives, superset means no false negatives. In the open-source feln project these are verdict_equiv, verdict_subset and verdict_superset, restated as zero error counts in Guarantees.lean. Be exact about the scope. First, full results only: with ORDER BY and LIMIT 1, a proved subset can return a feature the reference does not, and Lean proves that counterexample too. Second, two steps are assumptions, not proofs: the exporter that turns the SQL text of a query into the model, and the backend's own semantics. The model reads a decimal literal exactly, while DuckDB rounds a DOUBLE, so in rare cases they differ. feln tests these steps on random DuckDB databases; other backends are not tested. Third, unknown means not verified: when a proof is an acceptance criterion, a person reviews each unknown pair. And a person still approves the reference: the proof shows the agent matches it, not that the request was understood.</aside>
 </section>

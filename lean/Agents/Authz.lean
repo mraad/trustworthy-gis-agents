@@ -1,5 +1,10 @@
 /-! Delegated authorization for an agent: the claim of the authn and authz slides, and where it fails.
 
+Assumptions, which the theorems take as given and do not prove: credentials come only from a
+trusted issuer (no forged `Cred`), every exchange keeps the subject, and every path to a
+service goes through `accepts` or `hop`. The model says nothing about a real identity
+provider or token format; each deployment must show that its flow has these properties.
+
 The claim: "the agent can never do more than the signed-in user". It holds when each hop gets
 its own credential for the next service (audience-bound, scope only narrowed, same subject)
 and every service checks the credential at its own boundary. It fails when a tool uses its
@@ -55,6 +60,28 @@ theorem delegated_within_user (login : Cred O) (hops : List (O.Service × (O.Act
     O.may login.subject svc a ∧ login.scope a := by
   obtain ⟨_, hs, hm⟩ := h
   exact ⟨login.chain_subject hops ▸ hm, login.chain_scope hops a hs⟩
+
+/-- One validated hop: the hop first checks that the incoming credential was issued for
+itself, and only then exchanges it for the next service. A credential for anyone else stops
+the chain (`none`). -/
+def Cred.hop (c : Cred O) (self next : O.Service) (narrow : O.Action → Prop)
+    [Decidable (c.audience = self)] : Option (Cred O) :=
+  if c.audience = self then some (c.exchange next narrow) else none
+
+/-- A credential that crossed validated hops keeps the subject and only loses scope. -/
+theorem Cred.hop_spec {c c' : Cred O} {self next : O.Service} {narrow : O.Action → Prop}
+    [Decidable (c.audience = self)] (h : c.hop self next narrow = some c') :
+    c.audience = self ∧ c'.subject = c.subject ∧ c'.audience = next ∧
+      ∀ a, c'.scope a → c.scope a := by
+  unfold Cred.hop at h
+  split at h
+  · cases h; exact ⟨by assumption, rfl, rfl, fun _ hs => hs.1⟩
+  · contradiction
+
+/-- A hop refuses a credential issued for another service: passing a token through fails. -/
+theorem Cred.hop_refuses {c : Cred O} {self next : O.Service} {narrow : O.Action → Prop}
+    [Decidable (c.audience = self)] (h : c.audience ≠ self) : c.hop self next narrow = none := by
+  simp [Cred.hop, h]
 
 /-- Audience binding: a credential issued for one service (the MCP server) is refused by
 another (ArcGIS). Passing the user's token straight through is not delegation. -/

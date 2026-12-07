@@ -6,7 +6,7 @@
 <p class="lead">Every step leaves a trace.</p>
 <p class="p">A trace records the user, the prompt, each model and tool call, and a summary of the data returned.</p>
 <p class="p">Keep counts and IDs, not full records. Restrict who can read traces.</p>
-<p class="p">Number the events, so a missing one shows. To replay, record data and model versions.</p>
+<p class="p">Number the events and close each run with an end record. To replay, keep tool results and model outputs.</p>
 </div>
 <div class="fig">
 <table class="tbl">
@@ -22,5 +22,5 @@
 </div>
 </div>
 <p class="caption">If you cannot see it, you cannot trust it</p>
-<aside>The third part of security is audit. Every step the agent takes is recorded in a trace: who asked, what they asked, what the model planned, which tools it called with which credential, a summary of the data that came back and which rules it checked. Three cautions. First, a trace can leak data: log counts and IDs, not full feature records, redact sensitive fields, and give trace access only to people allowed to see the data. Set a retention period. Second, number the events in each trace, so a gap shows. Third, a trace explains how an answer was made, but replaying it needs the same inputs: record the data version and the model version. Our Lean model shows why: no_replay_without_state. Traces also show cost and latency per step. The trace shown is illustrative.</aside>
+<aside>The third part of security is audit. Every step the agent takes is recorded in a trace: who asked, what they asked, what the model planned, which tools it called with which credential, a summary of the data that came back and which rules it checked. Three cautions. First, a trace can leak data: log counts and IDs, not full feature records, redact sensitive fields, and give trace access only to people allowed to see the data. Set a retention period. Second, completeness: numbered events show a gap inside a trace, but not a trace that stopped early. Close every run with an end record, answer or abort, and flag runs that have none. Third, explaining is not replaying. A trace reconstructs what happened. To reproduce an answer exactly you need the inputs it read: the tool results and model outputs, or the data and model versions with a deterministic run. Our Lean model shows why the prompt alone is not enough: no_replay_without_state. Where you cannot keep full results, promise reconstruction, not replay. Traces also show cost and latency per step. The trace shown is illustrative.</aside>
 </section>

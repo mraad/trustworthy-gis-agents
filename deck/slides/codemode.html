@@ -6,7 +6,7 @@
 <p class="lead">Give the agent ONE tool: run code.</p>
 <p class="p">The agent writes a short script against a typed API. The sandbox runs it.</p>
 <p class="p">One script replaces many tool calls. Each tool call is a round trip to the model.</p>
-<p class="p">Result: fewer tokens, fewer steps, the same guardrails.</p>
+<p class="p">Every call in the script goes through the same tools, checks and approvals.</p>
 </div>
 <div class="fig">
 <div class="box bad">
@@ -25,5 +25,5 @@
 </div>
 </div>
 <p class="caption">Less chatter, lower cost, same security</p>
-<aside>Classic agents call one tool, wait for the result, think, and call the next. Each step is a round trip to the model, and each step costs tokens. Code mode gives the agent a single tool that runs code. The agent writes a small script against a typed API and the sandbox runs it in one step. Security stays the same: the API and the sandbox decide what the code can reach.</aside>
+<aside>Classic agents call one tool, wait for the result, think, and call the next. Each step is a round trip to the model, and each step costs tokens. Code mode gives the agent a single tool that runs code. The agent writes a small script against a typed API and the sandbox runs it in one step. Security stays the same only if the typed API is the sole way out of the sandbox: every call in the script must go through the same tools, permission checks and approval gate as a direct tool call. A script that can reach a service by another path bypasses them.</aside>
 </section>
