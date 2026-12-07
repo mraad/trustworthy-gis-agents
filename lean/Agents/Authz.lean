@@ -83,6 +83,37 @@ theorem Cred.hop_refuses {c : Cred O} {self next : O.Service} {narrow : O.Action
     [Decidable (c.audience = self)] (h : c.audience ≠ self) : c.hop self next narrow = none := by
   simp [Cred.hop, h]
 
+/-- A route of checked hops: each hop checks the incoming credential's audience, then exchanges
+it for the next service. Any failed check stops the whole route (`none`). -/
+def Cred.hops [DecidableEq O.Service] (c : Cred O) :
+    List (O.Service × O.Service × (O.Action → Prop)) → Option (Cred O)
+  | [] => some c
+  | (self, next, n) :: rest => (c.hop self next n).bind (·.hops rest)
+
+/-- A credential that crossed any number of checked hops keeps the subject and only loses scope. -/
+theorem Cred.hops_spec [DecidableEq O.Service] {c c' : Cred O}
+    {route : List (O.Service × O.Service × (O.Action → Prop))} (h : c.hops route = some c') :
+    c'.subject = c.subject ∧ ∀ a, c'.scope a → c.scope a := by
+  induction route generalizing c with
+  | nil => cases h; exact ⟨rfl, fun _ hs => hs⟩
+  | cons x rest ih =>
+    obtain ⟨self, next, n⟩ := x
+    simp only [Cred.hops, Option.bind_eq_some_iff] at h
+    obtain ⟨d, hd, hr⟩ := h
+    obtain ⟨_, hsub, _, hsc⟩ := Cred.hop_spec hd
+    obtain ⟨hsub', hsc'⟩ := ih hr
+    exact ⟨hsub'.trans hsub, fun a hs => hsc a (hsc' a hs)⟩
+
+/-- Checked delegation is safe: whatever a service accepts at the end of a route of checked
+hops, the signed-in user may do there, and it was in the scope of the user's sign-in. -/
+theorem checked_within_user [DecidableEq O.Service] (login c : Cred O)
+    (route : List (O.Service × O.Service × (O.Action → Prop))) (h : login.hops route = some c)
+    (svc : O.Service) (a : O.Action) (hacc : c.accepts svc a) :
+    O.may login.subject svc a ∧ login.scope a := by
+  obtain ⟨hsub, hsc⟩ := Cred.hops_spec h
+  obtain ⟨_, hs, hm⟩ := hacc
+  exact ⟨hsub ▸ hm, hsc a hs⟩
+
 /-- Audience binding: a credential issued for one service (the MCP server) is refused by
 another (ArcGIS). Passing the user's token straight through is not delegation. -/
 theorem audience_bound (c : Cred O) {svc svc' : O.Service} (hne : svc ≠ svc')
