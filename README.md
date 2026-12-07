@@ -52,3 +52,7 @@ open-source [feln](https://github.com/mraad/feln) project
    ```
 
 Each step must end without a failure before the deck is published.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
