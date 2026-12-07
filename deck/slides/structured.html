@@ -17,7 +17,7 @@
 <div class="box ok">
 <p class="tag">STRUCTURED QUERY PLAN</p>
 <p class="code">{<br>&#160;&#160;"layer": "Valve",<br>&#160;&#160;"where": "last_inspected &lt; DATE '2020-01-01'"<br>}</p>
-<p class="s">Typed fields. Software checks it, runs it and scores it.</p>
+<p class="s">Schema generated from the catalog, Layers.json.</p>
 </div>
 <div class="box tint">
 <p class="tag">ONE PLAN, ONE ADAPTER PER BACKEND</p>
@@ -27,5 +27,5 @@
 </div>
 </div>
 <p class="caption">Structure turns answers into data</p>
-<aside>Now we look at the output side of governance. First, ask the model for structured output. Instead of a paragraph, the model fills a fixed schema with names, types and allowed values. For a question about data, ask for a typed query plan, not for the answer itself: here, valves last inspected before 2020. The plan is the interface. An adapter per backend turns it into DuckDB SQL, PostGIS SQL or an ArcGIS REST query. Adapters are code, so test them, and check capabilities first: not every layer supports every query, and a plan the layer cannot run must be refused, not approximated. Then software can validate the plan, run it and compare it with the right answer. Note what is not in the plan: a confidence number. A model's own confidence is not calibrated. Measure accuracy on a test set instead.</aside>
+<aside>Now we look at the output side of governance. First, ask the model for structured output. Instead of a paragraph, the model fills a fixed schema with names, types and allowed values. For a question about data, ask for a typed query plan, not for the answer itself: here, valves last inspected before 2020. The plan is the interface. An adapter per backend turns it into DuckDB SQL, PostGIS SQL or an ArcGIS REST query. In our FELN plans, the schema itself is generated from the catalog, Layers.json: the layer names, the columns and the allowed values. So the model cannot name a layer or a value that does not exist, and the capability check runs against the same catalog. Adapters are code, so test them: not every layer supports every query, and a plan the layer cannot run must be refused, not approximated. Then software can validate the plan, run it and compare it with the right answer. Note what is not in the plan: a confidence number. A model's own confidence is not calibrated. Measure accuracy on a test set instead.</aside>
 </section>

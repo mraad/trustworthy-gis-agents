@@ -16,6 +16,7 @@ deck's security claims, and the checks that run before each publish.
 | `lean/Agents/Audit.lean` | A trace without data and model versions cannot replay an answer (`no_replay_without_state`). |
 | `scripts/check_deck.py` | Structure, banned words, font sizes, and every theorem the notes cite. |
 | `scripts/render.js` | Renders each slide to `.render/` and fails on content below y = 920. |
+| `smoke/platforms.sh` | Platforms slide: an arm64-only image cannot serve an amd64 platform; a multi-architecture image runs on both. Needs Docker with buildx. |
 
 The "Sample, then prove" slide cites the query-verdict theorems of the
 open-source [feln](https://github.com/mraad/feln) project
@@ -39,6 +40,12 @@ open-source [feln](https://github.com/mraad/feln) project
 
    ```bash
    PW=/path/to/playwright-core CH=/path/to/chromium node scripts/render.js
+   ```
+
+4. Smoke-test the platforms claim. It needs Docker with buildx and emulation.
+
+   ```bash
+   bash smoke/platforms.sh
    ```
 
 Each step must end without a failure before the deck is published.
