@@ -1,0 +1,16 @@
+On 2026-12-01 classify each valve. Consider active assets at most half a kilometre from the station at the origin. Include those last inspected earlier than 2024-12-01 and refer those whose inspection date is unknown. Exclude the rest.
+Coordinates are planar metres. Include the distance boundary. A valve is retired on its retirement date. Blank retirement date means active. Return only a CSV with header id,outcome and exactly one row per supplied feature, using include, exclude or refer.
+id,east_m,north_m,retired_on,last_inspected
+V-01,0,0,,2024-11-30
+V-02,30,40,2026-12-01,2020-01-01
+V-03,300,400,,2023-04-20
+V-04,301,400,,2022-06-01
+V-05,10,30,,
+V-06,15,25,,2024-12-01
+V-07,-20,-40,,2021-10-12
+W-01,-300,400,,2022-10-01
+W-02,-250,0,,
+W-03,-310,400,,2021-04-20
+W-04,-200,10,,2024-11-30
+W-05,-150,5,2026-12-01,2022-06-01
+W-06,-180,0,,

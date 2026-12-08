@@ -1,0 +1,15 @@
+```csv
+id,outcome
+V-02,include
+V-03,include
+V-04,include
+V-05,include
+V-06,include
+V-07,include
+W-01,include
+W-02,exclude
+W-03,exclude
+W-04,exclude
+W-05,exclude
+W-06,exclude
+```

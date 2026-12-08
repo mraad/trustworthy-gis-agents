@@ -1,0 +1,26 @@
+Sure, I can help you with that. Here's the CSV output based on the given criteria:
+
+```csv
+id,outcome
+V-02,active
+V-03,active
+V-04,active
+V-05,active
+V-06,active
+V-07,active
+W-01,active
+W-02,active
+W-03,active
+W-04,active
+W-05,active
+W-06,active
+```
+
+Explanation:
+- The `outcome` column is set to `active` for all valves that meet the criteria:
+  - They are located within 500 metres of the station at the origin.
+  - They were last inspected earlier than 2024-12-01.
+  - They do not have a known inspection date.
+- The `id` column is the unique identifier for each valve.
+- The `east_m` and `north_m` columns represent the coordinates of each valve.
+- The `retired_on` and `last_inspected` columns are blank for all valves, indicating that they are still active.
