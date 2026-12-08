@@ -6,7 +6,7 @@
 <p class="lead">The harness is the program that runs the agent loop.</p>
 <p class="p">It connects the model to tools, memory and the user.</p>
 <p class="p">Customers pick the harness that fits their platform.</p>
-<p class="p">Your GIS skills, MCP servers and data stay the same in every harness.</p>
+<p class="p">Test each route with the identity and approvals the customer will use.</p>
 </div>
 <div class="fig">
 <div class="frame harness">
@@ -17,16 +17,14 @@
 <div class="box center" style="width:200px"><p class="h">Tools</p></div>
 </div>
 </div>
-<p class="lbl">EXAMPLES</p>
+<p class="lbl">SYNTHETIC PILOT · TOOL AND RESTRICTED CODE ROUTES</p>
 <div class="grid3">
-<div class="box arrive" style="--i:1"><p class="h">Copilot</p><p class="s">Microsoft, GitHub</p></div>
-<div class="box arrive" style="--i:2"><p class="h">Claude</p><p class="s">Anthropic</p></div>
-<div class="box arrive" style="--i:3"><p class="h">Codex</p><p class="s">OpenAI</p></div>
-<div class="box arrive" style="--i:4"><p class="h">Hermes</p><p class="s">Nous Research, open source</p></div>
-<div class="box arrive" style="--i:5"><p class="h">Pi</p><p class="s">Open source</p></div>
+<div class="box"><p class="h">Identity</p><p class="s">Both routes preserved the signed-in test user.</p></div>
+<div class="box"><p class="h">Approval</p><p class="s">Concurrent requests with one ticket produced one edit.</p></div>
+<div class="box"><p class="h">Trace</p><p class="s">The service recorded subject, route and decision.</p></div>
 </div>
 </div>
 </div>
-<p class="caption">Build the GIS part once. Run it in any harness.</p>
-<aside>An agent does not run by itself. A harness runs its loop. The harness sends prompts to the model, calls tools, keeps memory and talks to the user. Copilot, Claude, Codex, Hermes and Pi are examples. Customers often have a preference already. The good news: skills and MCP servers are standard, so the GIS work you do once works in all of them.</aside>
+<p class="caption">Check the service record for each route a customer enables.</p>
+<aside>The harness runs the model and calls tools. Our synthetic harness submitted structured requests and restricted code calls to a local service. In both cases the service observed the delegated user, denied viewer edits and recorded its decisions. Concurrent submissions shared one approval and committed one edit. These checks cover the local fixture. Copilot, Claude, Codex, Hermes and Pi are examples of other harnesses. Deployment evidence for identity, approvals and trace completeness is still needed for each.</aside>
 </section>

@@ -1,0 +1,22 @@
+<section id="valve-pilot" data-transition="fade">
+<p class="eyebrow">GOVERNANCE · OUTPUT</p>
+<h2 class="title">Would you dispatch these inspections?</h2>
+<div class="row">
+<div class="text">
+<p class="lead">None of three raw responses passed the inspection-list checks.</p>
+<p class="p">One local Qwen model received 13 synthetic valves in each run. We asked which active valves within 500 m were overdue.</p>
+<p class="p">Each valve needed one decision: include, exclude or refer for review.</p>
+</div>
+<div class="fig">
+<table class="tbl">
+<tr><th>Request</th><th>What the model returned</th></tr>
+<tr><td>Original</td><td>Copied input fields instead of inspection decisions.</td></tr>
+<tr><td>Repeat</td><td>Returned 12 decisions in a code block. Valve V-01 was missing.</td></tr>
+<tr><td>Paraphrase</td><td>Used “active” as the decision for every returned valve.</td></tr>
+</table>
+<p class="note">After removing the repeat’s code block, only 3 of 7 proposed inspections matched the provisional labels. It missed 2 of 5 due valves.</p>
+</div>
+</div>
+<p class="caption">Withhold dispatch when the response fails validation.</p>
+<aside>On December 8, 2026, the team made three independent text-only calls to Qwen2.5-Coder 1.5B Instruct. Each call received the same input records, with no tools or answer key. The repeat used the original wording with a different sampling seed. The paraphrase used the original seed. All three raw responses failed the required CSV format. For diagnosis, we removed the Markdown fence from the repeat. It omitted V-01, excluded W-04 and referred none of the three valves with missing history. The diagnostic score uses provisional synthetic labels. Field performance and independent expert sign-off remain open. The repository archives the prompts, responses and scorer under the valve pilot.</aside>
+</section>
