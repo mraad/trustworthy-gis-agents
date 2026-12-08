@@ -1,11 +1,11 @@
 <section id="audit" data-transition="fade">
 <p class="eyebrow">SECURITY IS TOP OF MIND</p>
-<h2 class="title">Auditable: view every trace</h2>
+<h2 class="title">What the service recorded</h2>
 <div class="row">
 <div class="text">
-<p class="lead">Every step leaves a trace.</p>
-<p class="p">A trace records the user, the prompt, each model and tool call, and a summary of the data returned.</p>
-<p class="p">Keep counts and IDs, not full records. Restrict who can read traces.</p>
+<p class="lead">The synthetic service logged the user, route and decision.</p>
+<p class="p">For a deployment, check whether the trace covers the request, tool calls and final outcome.</p>
+<p class="p">Restrict access to feature IDs. All 13 synthetic IDs could be joined back to coordinates.</p>
 <p class="p">Number the events and close each run with an end record. To replay, keep tool results and model outputs.</p>
 </div>
 <div class="fig">
@@ -22,5 +22,5 @@
 </div>
 </div>
 <p class="caption">If you cannot see it, you cannot trust it</p>
-<aside>The third part of security is audit. Every step the agent takes is recorded in a trace: who asked, what they asked, what the model planned, which tools it called with which credential, a summary of the data that came back and which rules it checked. Three cautions. First, a trace can leak data: log counts and IDs, not full feature records, redact sensitive fields, and give trace access only to people allowed to see the data. Set a retention period. Second, completeness: numbered events show a gap inside a trace, but not a trace that stopped early. Close every run with an end record, answer or abort, and flag runs that have none. Third, explaining is not replaying. A trace reconstructs what happened. To reproduce an answer exactly you need the inputs it read: the tool results and model outputs, or the data and model versions with a deterministic run. Our Lean model shows why the prompt alone is not enough: no_replay_without_state. Where you cannot keep full results, promise reconstruction, not replay. Traces also show cost and latency per step. The trace shown is illustrative.</aside>
+<aside>The third part of security is audit. For a full workflow trace, decide which events to capture: who asked, what they asked, what the model planned, which tools it called with which credential, a summary of the data that came back and which rules it checked. Three cautions. First, a trace can leak data: prefer aggregate counts, restrict access to any retained IDs, redact sensitive fields, and give trace access only to people allowed to see the data. Set a retention period. Second, completeness: numbered events show a gap inside a trace, but not a trace that stopped early. Close every run with an end record, answer or abort, and flag runs that have none. Third, explaining is not replaying. A trace reconstructs what happened. To reproduce an answer exactly you need the inputs it read: the tool results and model outputs, or the data and model versions with a deterministic run. Our Lean model shows why the prompt alone is not enough: no_replay_without_state. Where you cannot keep full results, promise reconstruction, not replay. Traces also show cost and latency per step. The trace shown is illustrative.</aside>
 </section>
